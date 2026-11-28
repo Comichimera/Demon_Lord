@@ -33,15 +33,7 @@ public class LevelSelectState implements IGameState {
 
         int choice = menu.update();
         if (choice != -1) {
-            game.changeState(new PlayingState(game));
             game.startFromLevel(choice);
-
-            if (choice == 0) {
-                game.timers.startRun();
-            }
-            game.player.getInventory().clear();
-            game.markLevelStart();
-            game.changeState(new PlayingState(game));
         }
     }
 

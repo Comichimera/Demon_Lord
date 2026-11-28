@@ -35,7 +35,7 @@ public class LaunchOptions {
     }
 
     private static void missingValue(String arg) {
-        Log.warn(arg + " needs a value after ir");
+        Log.warn(arg + " needs a value after it");
     }
 
     public static void printHelp() {
