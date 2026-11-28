@@ -73,6 +73,19 @@ public class LevelManager {
         return levels.get(currentLevelIndex);
     }
 
+    public int indexOf(String idOrNumber) {
+        for (int i = 0; i < levels.size(); i++) {
+            if (levels.get(i).id.equalsIgnoreCase(idOrNumber)) return i;
+        }
+        try {
+            int number = Integer.parseInt(idOrNumber);
+            if (number >= 1 && number <= levels.size()) return number - 1;
+        } catch (NumberFormatException e) {
+            // that's fine.
+        }
+        return -1;
+    }
+
     public int getCurrentIndex() {
         return currentLevelIndex;
     }

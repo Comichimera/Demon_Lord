@@ -93,10 +93,14 @@ public class Window {
     }
 
     public void applyWindowMode() {
+        applyWindowMode(Settings.fullscreen);
+    }
+
+    public void applyWindowMode(boolean fullscreen) {
         long monitor = glfwGetPrimaryMonitor();
         GLFWVidMode mode = glfwGetVideoMode(monitor);
         if (mode == null) return;
-        if (Settings.fullscreen) {
+        if (fullscreen) {
             glfwSetWindowMonitor(window, monitor, 0, 0, mode.width(), mode.height(), mode.refreshRate());
         } else {
             int[] size = Settings.WINDOW_SIZES[Settings.windowSize];

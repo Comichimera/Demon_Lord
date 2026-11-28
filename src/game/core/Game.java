@@ -4,9 +4,12 @@ import game.achievements.AchievementsManager;
 import game.audio.AudioSystem;
 import game.config.GameConfig;
 import game.config.GameData;
+import game.config.LaunchOptions;
 import game.config.Settings;
 import game.core.state.MainMenuState;
+import game.core.state.PlayingState;
 import game.core.state.SettingsState;
+import game.debug.DebugConfig;
 import game.graphics.Renderer;
 import game.input.Input;
 import game.input.KeyboardInput;
@@ -44,6 +47,10 @@ public class Game {
     public float renderAlpha;
     public long levelSeed;
     private VersionOverlay versionOverlay;
+    public final LaunchOptions options;
+    public Game(LaunchOptions options) {
+        this.options = options;
+    }
     String formatTimeNoDecimal(double time) {
         int minutes = (int)(time / 60);
         int seconds = (int)(time % 60);
@@ -70,6 +77,26 @@ public class Game {
         currentState = stateStack.pop();
     }
 
+    private void startFirstState() {
+        if (options.level != null) {
+            int index = levelManager.indexOf(options.level);
+            if (index >= 0) {
+                startFromLevel(index);
+                return;
+            }
+            Log.warn("Unknown Level '" + options.level + "', showing the menu");
+        }
+        changeState(new MainMenuState(this));
+    }
+
+    public void startFromLevel(int index) {
+        levelManager.advanceToLevel(index);
+        if (index == 0) timers.startRun();
+        player.getInventory().clear();
+        markLevelStart();
+        changeState(new PlayingState(this));
+    }
+
     public void run() {
         init();
         loop();
@@ -82,11 +109,16 @@ public class Game {
         levelManager = new LevelManager( GameConfig.path("levels","/data/map/levels.json"));
         versionOverlay = new VersionOverlay(window, GameData.getVersion());
 
-        if (!AudioSystem.init()) {
+        if (options.noSound) {
+            Log.info("Sound turned off by -nosound");
+        } else if (!AudioSystem.init()) {
             Log.warn("Audio init failed; continuing without sound.");
         }
 
         SettingsState.applyAll(window);
+
+        if (options.fullscreen != null) window.applyWindowMode(options.fullscreen);
+        if (options.debug) DebugConfig.gameplayTogglable = true;
 
         Map<Character, TileDefinition> baseDefs = TileDefinitionLoader.loadDefinitions();
         TileRegistry.initialize(baseDefs);
@@ -104,7 +136,7 @@ public class Game {
         AchievementsManager.get().printStartupSummary();
         AchievementsManager.get().unlock("open_game");
 
-        changeState(new MainMenuState(this));
+        startFirstState();
 
         running = true;
     }

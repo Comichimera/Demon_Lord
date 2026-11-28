@@ -1,5 +1,6 @@
 package game;
 
+import game.config.LaunchOptions;
 import game.core.Game;
 import game.util.Log;
 
@@ -13,10 +14,15 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         Log.init();
+        LaunchOptions options = LaunchOptions.parse(args);
+        if (options.help) {
+            LaunchOptions.printHelp();
+            return;
+        }
         String nativePath = extractNativeLibraries();
         System.setProperty("org.lwjgl.librarypath", nativePath);
 
-        Game game = new Game();
+        Game game = new Game(options);
         game.run();
     }
 
