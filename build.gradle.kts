@@ -52,7 +52,9 @@ application {
     mainClass = "game.Main"
 }
 
-tasks.test 
+tasks.test {
+    useJUnitPlatform()
+}
 
 for ((name, natives) in platforms) {
     val nativesConfig = configurations.create("natives-$name")
