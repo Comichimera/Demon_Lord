@@ -2,7 +2,7 @@ plugins {
     application
 }
 
-val lwjglVersion = "3.3.4"
+val lwjglVersion = "3.4.3"
 val lwjglModules = listOf("lwjgl", "lwjgl-glfw", "lwjgl-opengl", "lwjgl-openal", "lwjgl-stb")
 
 // jar name -> LWJGL natives name
