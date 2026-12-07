@@ -1,5 +1,7 @@
 package game.input;
 
+import game.demo.DemoPlayer;
+
 import static org.lwjgl.glfw.GLFW.*;
 
 public class Input {
@@ -11,6 +13,8 @@ public class Input {
     private static final boolean[] wasDown = new boolean[ACTIONS.length];
 
     private static int lastPressedKey = GLFW_KEY_UNKNOWN;
+
+    private static DemoPlayer playback;
 
     static {
         resetToDefaults();
@@ -31,12 +35,18 @@ public class Input {
     }
 
     public static boolean isDown(EAction action) {
+        if (playback != null && playback.covers(action)) return playback.isDown(action);
         return down[action.ordinal()];
     }
 
     public static boolean pressed(EAction action) {
+        if (playback != null && playback.covers(action)) return playback.pressed(action);
         int i = action.ordinal();
         return down[i] && !wasDown[i];
+    }
+
+    public static void setPlayback(DemoPlayer demo) {
+        playback = demo;
     }
 
     public static int getKey(EAction action) {

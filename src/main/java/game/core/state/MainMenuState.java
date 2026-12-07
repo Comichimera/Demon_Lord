@@ -25,6 +25,7 @@ public class MainMenuState implements IGameState {
 
     @Override
     public void enter() {
+        if (game.recorder != null) game.recorder.saveIfOpen(game.player);
         menu.rebuild();
         AudioSystem.playMusic("menu");
     }

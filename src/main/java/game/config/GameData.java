@@ -8,6 +8,7 @@ import java.io.InputStreamReader;
 
 public class GameData {
     private static String version = "Unknown";
+    private static int build = -1;
 
     static {
         loadVersion();
@@ -21,10 +22,11 @@ public class GameData {
                 while ((line = reader.readLine()) != null) {
                     if (line.startsWith("version=")) {
                         version = line.substring(8).trim();
-                        break;
+                    } else if (line.startsWith("build=")) {
+                        build = Integer.parseInt(line.substring(6).trim());
                     }
                 }
-                Log.info("Loaded version: " + version);
+                Log.info("Loaded version: " + version + " (build " + build + ")");
             } else {
                 Log.warn("Warning: version.txt not found in JAR. Defaulting to 'Unknown'.");
             }
@@ -36,5 +38,9 @@ public class GameData {
 
     public static String getVersion() {
         return version;
+    }
+
+    public static int getBuild() {
+        return build;
     }
 }

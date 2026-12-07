@@ -15,5 +15,6 @@ public class Main {
         
         Game game = new Game(options);
         game.run();
+        System.exit(game.exitCode);
     }
 }

@@ -5,6 +5,8 @@ import game.util.Log;
 public class LaunchOptions {
 
     public String level;
+    public String record;
+    public String playDemo;
 
     public Boolean fullscreen;
     public boolean noSound;
@@ -21,6 +23,14 @@ public class LaunchOptions {
             switch (arg) {
                 case "-level" -> {
                     if (hasValue) o.level = args[++i];
+                    else missingValue(arg);
+                }
+                case "-record" -> {
+                    if (hasValue) o.record = args[++i];
+                    else missingValue(arg);
+                }
+                case "-playdemo" -> {
+                    if (hasValue) o.playDemo = args[++i];
                     else missingValue(arg);
                 }
                 case "-windowed" -> o.fullscreen = false;
@@ -42,6 +52,8 @@ public class LaunchOptions {
         System.out.println("""
                 Demon_Lord options:
                     -level <id or number>   start straight into a level
+                    -record <file>          record a demo (.dmdemo)
+                    -playdemo <file>        play a demo back, then quit
                     -windowed               start windowed (not saved)
                     -fullscreen             start fullscreened (not saved)
                     -nosound                turn off all audio

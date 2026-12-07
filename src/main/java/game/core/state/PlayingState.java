@@ -132,16 +132,30 @@ public class PlayingState implements IGameState {
         if (enemies != null) enemies.savePrevious();
 
         if (enemies != null && enemies.isPlayerDefeated()) {
+            if (game.demoPlayer != null) {
+                game.demoPlayer.end(game, false);
+                return;
+            }
+
+            if (game.recorder != null) game.recorder.markDied();
             game.changeState(new PlayerDefeatedState(game));
             return;
         }
 
-        if (Input.pressed(EAction.PAUSE) || !game.window.isFocused()) {
+        if (game.demoPlayer != null) {
+            if(Input.pressed(EAction.PAUSE)) {
+                Log.info("Demo playback stopped");
+                game.running = false;
+                return;
+            }
+            if (!game.demoPlayer.nextTick(game)) return;
+        } else if (Input.pressed(EAction.PAUSE) || !game.window.isFocused()) {
             game.timers.pause();
             game.pushState(new PauseState(game, this));
             return;
         }
 
+        if (game.recorder != null) game.recorder.recordTick();
         game.timers.tick(dt);
         timer.update(game.timers.levelSeconds());
         game.player.tickHealth(dt);
@@ -196,6 +210,8 @@ public class PlayingState implements IGameState {
             if (t.isEndsLevel()) {
                 boolean canFinish = (objectives == null) || objectives.allMandatoryComplete();
                 if (canFinish) {
+                    if (game.recorder != null) game.recorder.finish(game.player);
+                    if (game.demoPlayer != null) game.demoPlayer.end(game, true);
                     game.changeState(new LevelCompleteState(game));
                 }
             }

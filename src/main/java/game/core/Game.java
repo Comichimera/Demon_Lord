@@ -10,6 +10,8 @@ import game.core.state.MainMenuState;
 import game.core.state.PlayingState;
 import game.core.state.SettingsState;
 import game.debug.DebugConfig;
+import game.demo.DemoPlayer;
+import game.demo.DemoRecorder;
 import game.graphics.Renderer;
 import game.input.Input;
 import game.input.KeyboardInput;
@@ -48,6 +50,10 @@ public class Game {
     public long levelSeed;
     private VersionOverlay versionOverlay;
     public final LaunchOptions options;
+    public DemoRecorder recorder;
+    public DemoPlayer demoPlayer;
+    public int exitCode;
+
     public Game(LaunchOptions options) {
         this.options = options;
     }
@@ -78,6 +84,16 @@ public class Game {
     }
 
     private void startFirstState() {
+        if (options.playDemo != null) {
+            startPlayback(options.playDemo);
+            return;
+        }
+
+        if (options.level == null && recorder != null) {
+            startFromLevel(0);
+            return;
+        }
+
         if (options.level != null) {
             int index = levelManager.indexOf(options.level);
             if (index >= 0) {
@@ -87,6 +103,23 @@ public class Game {
             Log.warn("Unknown Level '" + options.level + "', showing the menu");
         }
         changeState(new MainMenuState(this));
+    }
+
+    private void startPlayback(String path) {
+        DemoPlayer demo = DemoPlayer.load(path);
+        int index = (demo != null) ? levelManager.indexOf(demo.levelId) : -1;
+        if (index < 0) {
+            Log.error("Can't play demo " + path + ", showing the menu");
+            changeState(new MainMenuState(this));
+            return;
+        }
+        if (demo.build != GameData.getBuild()) {
+            Log.warn("Demo is from build " + demo.build + ", this is build " + GameData.getBuild() + ". It may desync.");
+        }
+        demoPlayer = demo;
+        Settings.turnSpeed = demo.turnSpeed;
+        Input.setPlayback(demo);
+        startFromLevel(index);
     }
 
     public void startFromLevel(int index) {
@@ -136,6 +169,8 @@ public class Game {
         AchievementsManager.get().printStartupSummary();
         AchievementsManager.get().unlock("open_game");
 
+        if (options.record != null && options.playDemo == null) recorder = new DemoRecorder(options.record);
+
         startFirstState();
 
         running = true;
@@ -172,12 +207,13 @@ public class Game {
     }
 
     public void reloadLevel() {
-        reloadLevel(new Random().nextLong());
+        reloadLevel(demoPlayer != null ? demoPlayer.seed : new Random().nextLong());
     }
 
     public void reloadLevel(long seed) {
         levelSeed = seed;
         Log.info("Level seed: " + seed);
+        if (recorder != null) recorder.startTake(levelManager.getCurrentLevel().id, seed);
 
         String mapPath = levelManager.getCurrentLevel().mapPath;
         mapData = MapLoader.loadMap(mapPath);
@@ -206,6 +242,7 @@ public class Game {
 
     }
     public void cleanup() {
+        if (recorder != null) recorder.saveIfOpen(player);
         AudioSystem.shutdown();
         if (renderer != null) renderer.cleanup();
         if (versionOverlay != null) versionOverlay.cleanup();
