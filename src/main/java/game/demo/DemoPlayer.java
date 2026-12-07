@@ -7,7 +7,6 @@ import game.world.Player;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import javax.naming.NamingException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -20,12 +19,12 @@ public class DemoPlayer {
     public final long seed;
     public final int turnSpeed;
     public final int build;
-    public final int ticks;
-    public final String result;
+    private final int ticks;
+    private final String result;
     private final float finalX, finalZ;
-    public final byte[] body;
+    private final byte[] body;
 
-    public int tick;
+    private int tick;
     private int down, pressed;
     private boolean ended;
 
@@ -49,6 +48,7 @@ public class DemoPlayer {
             int second = lineEnd(data, first + 1);
             if (first < 0 || second < 0) {
                 Log.error(path + " isn't a demo file");
+                return null;
             }
 
             String magic = new String(data, 0, first, StandardCharsets.UTF_8);
