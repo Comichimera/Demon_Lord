@@ -2,6 +2,7 @@ package game;
 
 import game.config.LaunchOptions;
 import game.core.Game;
+import game.util.GameFiles;
 import game.util.Log;
 
 public class Main {
@@ -12,6 +13,8 @@ public class Main {
             LaunchOptions.printHelp();
             return;
         }
+
+        if (options.data != null) GameFiles.setDataFolder(options.data);
         
         Game game = new Game(options);
         game.run();

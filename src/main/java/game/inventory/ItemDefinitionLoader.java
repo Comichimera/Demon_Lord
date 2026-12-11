@@ -3,6 +3,7 @@ package game.inventory;
 import game.config.GameConfig;
 import game.inventory.effect.HealEffect;
 import game.inventory.effect.TreatInjuryEffect;
+import game.util.GameFiles;
 import game.util.Log;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -25,14 +26,14 @@ public class ItemDefinitionLoader {
         if (slash < 0) return;
         String levelItemsPath = mapPath.substring(0, slash) + "/items.json";
 
-        InputStream in = ItemDefinitionLoader.class.getResourceAsStream(levelItemsPath);
+        InputStream in = GameFiles.open(levelItemsPath);
         if (in == null) return;
 
         parseAndRegister(in, levelItemsPath, true);
     }
 
     private static void loadFromPath(String path) {
-        InputStream in = ItemDefinitionLoader.class.getResourceAsStream(path);
+        InputStream in = GameFiles.open(path);
         if (in == null) throw new RuntimeException("items.json not found: " + path);
         parseAndRegister(in, path, false);
     }

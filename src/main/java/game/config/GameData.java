@@ -1,5 +1,6 @@
 package game.config;
 
+import game.util.GameFiles;
 import game.util.Log;
 
 import java.io.BufferedReader;
@@ -15,7 +16,7 @@ public class GameData {
     }
 
     private static void loadVersion() {
-        try (InputStream input = GameData.class.getResourceAsStream("/version.txt")) {
+        try (InputStream input = GameFiles.open("/version.txt")) {
             if (input != null) {
                 BufferedReader reader = new BufferedReader(new InputStreamReader(input));
                 String line;

@@ -7,6 +7,7 @@ public class LaunchOptions {
     public String level;
     public String record;
     public String playDemo;
+    public String data;
 
     public Boolean fullscreen;
     public boolean noSound;
@@ -33,6 +34,10 @@ public class LaunchOptions {
                     if (hasValue) o.playDemo = args[++i];
                     else missingValue(arg);
                 }
+                case "-data" -> {
+                    if(hasValue) o.data = args[++i];
+                    else missingValue(arg);
+                }
                 case "-windowed" -> o.fullscreen = false;
                 case "-fullscreen" -> o.fullscreen = true;
                 case "-nosound" -> o.noSound = true;
@@ -54,6 +59,7 @@ public class LaunchOptions {
                     -level <id or number>   start straight into a level
                     -record <file>          record a demo (.dmdemo)
                     -playdemo <file>        play a demo back, then quit
+                    -data <folder>          load game files from this folder first
                     -windowed               start windowed (not saved)
                     -fullscreen             start fullscreened (not saved)
                     -nosound                turn off all audio

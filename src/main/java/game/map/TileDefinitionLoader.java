@@ -1,6 +1,7 @@
 package game.map;
 
 import game.config.GameConfig;
+import game.util.GameFiles;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
@@ -14,7 +15,7 @@ public class TileDefinitionLoader {
     public static Map<Character, TileDefinition> loadDefinitions() {
         Map<Character, TileDefinition> defs = new HashMap<>();
 
-        InputStream in = TileDefinitionLoader.class.getResourceAsStream(GameConfig.path("tiles","/data/map/tiledefs.json"));
+        InputStream in = GameFiles.open(GameConfig.path("tiles","/data/map/tiledefs.json"));
         if (in == null) {
             throw new RuntimeException("tiledefs.json not found on classpath");
         }
@@ -49,7 +50,7 @@ public class TileDefinitionLoader {
         String dir = mapJsonPath.substring(0, slash);
         String overridePath = dir + "/tiledefs.json";
 
-        InputStream in = TileDefinitionLoader.class.getResourceAsStream(overridePath);
+        InputStream in = GameFiles.open(overridePath);
         if (in == null) return;
 
         JSONObject root = new JSONObject(new JSONTokener(new InputStreamReader(in)));

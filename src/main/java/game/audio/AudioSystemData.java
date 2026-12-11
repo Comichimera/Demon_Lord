@@ -1,5 +1,6 @@
 package game.audio;
 
+import game.util.GameFiles;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
@@ -10,7 +11,7 @@ public final class AudioSystemData {
     public static void loadFromJson(String path,
                                     Map<String, AudioSystem.SoundDef> sfxOut,
                                     Map<String, AudioSystem.MusicDef> musicOut) {
-        try (InputStream in = AudioSystemData.class.getResourceAsStream(path)) {
+        try (InputStream in = GameFiles.open(path)) {
             JSONObject root = new JSONObject(new JSONTokener(in));
 
             JSONObject sfx = root.optJSONObject("sfx");

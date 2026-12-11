@@ -4,6 +4,7 @@ import game.config.GameConfig;
 import game.config.Settings;
 import game.input.Input;
 import game.ui.UiScale;
+import game.util.GameFiles;
 import game.util.Log;
 import org.lwjgl.glfw.GLFWImage;
 import org.lwjgl.glfw.GLFWVidMode;
@@ -43,7 +44,7 @@ public class Window {
             IntBuffer h = stack.mallocInt(1);
             IntBuffer comp = stack.mallocInt(1);
 
-            try (var is = getClass().getResourceAsStream(GameConfig.path("logo","/data/assets/Logo_TransBG.png"))) {
+            try (var is = GameFiles.open(GameConfig.path("logo","/data/assets/Logo_TransBG.png"))) {
                 if (is == null) {
                     Log.warn("Icon not found in resources");
                 } else {

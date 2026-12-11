@@ -5,6 +5,7 @@ import game.logic.event.EventBus;
 import game.logic.event.GameEvent;
 import game.logic.event.EGameEventType;
 import game.map.MapData;
+import game.util.GameFiles;
 import game.world.Player;
 import org.joml.Vector2i;
 import org.json.JSONArray;
@@ -137,7 +138,7 @@ public class EnemyManager {
             }
         }
 
-        final InputStream behaviorJson = EnemyManager.class.getResourceAsStream(behavior);
+        final InputStream behaviorJson = GameFiles.open(behavior);
         if (behaviorJson == null) {
             throw new IllegalArgumentException("Behavior file not found on classpath: " + behavior);
         }

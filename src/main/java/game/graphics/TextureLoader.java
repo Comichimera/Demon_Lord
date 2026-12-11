@@ -1,5 +1,6 @@
 package game.graphics;
 
+import game.util.GameFiles;
 import org.lwjgl.BufferUtils;
 
 import javax.imageio.ImageIO;
@@ -11,7 +12,7 @@ import static org.lwjgl.opengl.GL11.*;
 
 public class TextureLoader {
     public static int loadTexture(String path) throws Exception {
-        InputStream in = TextureLoader.class.getResourceAsStream(path);
+        InputStream in = GameFiles.open(path);
         if(in == null) {
             throw new Exception("Texture not found: " + path);
         }

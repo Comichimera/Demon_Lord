@@ -6,6 +6,7 @@ import game.graphics.TextTexture;
 import game.input.EAction;
 import game.input.Input;
 import game.util.FontLoader;
+import game.util.GameFiles;
 import game.util.Log;
 
 import java.awt.*;
@@ -37,7 +38,7 @@ public final class MenuOverlay {
     }
 
     private TextTexture loadCredits() {
-        try (InputStream is = MenuOverlay.class.getResourceAsStream(GameConfig.path("credits","/data/credits.txt"))) {
+        try (InputStream is = GameFiles.open(GameConfig.path("credits","/data/credits.txt"))) {
             if (is == null) return null;
             String text = new String(is.readAllBytes(), StandardCharsets.UTF_8).strip();
             Font creditsFont = FontLoader.menu( 14f);

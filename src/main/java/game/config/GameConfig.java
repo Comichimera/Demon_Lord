@@ -1,5 +1,6 @@
 package game.config;
 
+import game.util.GameFiles;
 import game.util.Log;
 
 import java.io.InputStream;
@@ -23,7 +24,7 @@ public class GameConfig {
     private static final Set<String> LOGGED = new HashSet<>();
 
     static {
-        try (InputStream is = GameConfig.class.getResourceAsStream("/data/game.properties")) {
+        try (InputStream is = GameFiles.open("/data/game.properties")) {
             if (is != null) props.load(is);
             else Log.info("[config] game.properties not found, using defaults");
         } catch (Exception e) {
@@ -37,7 +38,7 @@ public class GameConfig {
         String v = props.getProperty(key);
         String result = v != null ? v.trim() : fallback;
         if (LOGGED.add(key)) {
-            String missing = GameConfig.class.getResource(result) == null ? " MISSING!" : "";
+            String missing = !GameFiles.exists(result) ? " MISSING!" : "";
             Log.info("[config] " + key + " = " + result + (v != null ? " (game.properties)" : " (default)") + missing);
         }
         return result;

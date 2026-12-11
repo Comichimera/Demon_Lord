@@ -1,5 +1,6 @@
 package game.map;
 
+import game.util.GameFiles;
 import game.util.Log;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -39,7 +40,7 @@ public class LevelManager {
 
     private void loadLevels(String path) {
         try {
-            InputStream is = LevelManager.class.getResourceAsStream(path);
+            InputStream is = GameFiles.open(path);
             if (is == null) {
                 throw new RuntimeException("Levels file not found: " + path);
             }

@@ -1,5 +1,6 @@
 package game.graphics;
 
+import game.util.GameFiles;
 import org.lwjgl.BufferUtils;
 
 import javax.imageio.ImageIO;
@@ -19,7 +20,7 @@ public class IconTexture {
         if (resourcePath == null) {
             throw new IllegalArgumentException("resourcePath must not be null");
         }
-        InputStream is = IconTexture.class.getResourceAsStream(resourcePath);
+        InputStream is = GameFiles.open(resourcePath);
         if (is == null) {
             throw new IOException("Icon image not found: " + resourcePath);
         }

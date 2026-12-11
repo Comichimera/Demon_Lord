@@ -15,7 +15,7 @@ public class FontLoader {
 
     public static Font loadFont(String path, float size) {
         try {
-            InputStream is = FontLoader.class.getResourceAsStream(path);
+            InputStream is = GameFiles.open(path);
             if (is == null) {
                 throw new IOException("Font file not found: " + path);
             }

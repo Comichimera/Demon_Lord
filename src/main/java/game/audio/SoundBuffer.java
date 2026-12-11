@@ -1,5 +1,6 @@
 package game.audio;
 
+import game.util.GameFiles;
 import org.lwjgl.stb.STBVorbis;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
@@ -43,7 +44,7 @@ public final class SoundBuffer {
     public void destroy(){ alDeleteBuffers(id); }
 
     private static ByteBuffer readAll(String classpath) throws Exception {
-        try (InputStream in = SoundBuffer.class.getResourceAsStream(classpath)) {
+        try (InputStream in = GameFiles.open(classpath)) {
             if (in == null) throw new IllegalArgumentException("No resource: " + classpath);
             byte[] bytes = in.readAllBytes();
             ByteBuffer buf = MemoryUtil.memAlloc(bytes.length);

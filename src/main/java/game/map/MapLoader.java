@@ -2,6 +2,7 @@ package game.map;
 
 import game.inventory.ItemDefinitionLoader;
 import game.inventory.ItemRegistry;
+import game.util.GameFiles;
 import game.util.Log;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -22,7 +23,7 @@ public class MapLoader {
         ItemDefinitionLoader.loadGlobal();
         ItemDefinitionLoader.loadAndMergeLevel(path);
 
-        try (InputStream is = MapLoader.class.getResourceAsStream(path)) {
+        try (InputStream is = GameFiles.open(path)) {
             if (is == null) throw new RuntimeException("Map file not found: " + path);
 
             BufferedReader reader = new BufferedReader(new InputStreamReader(is));

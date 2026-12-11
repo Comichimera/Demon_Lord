@@ -1,6 +1,7 @@
 package game.map;
 
 import game.config.GameConfig;
+import game.util.GameFiles;
 import game.util.Log;
 import org.json.JSONObject;
 import org.json.JSONTokener;
@@ -170,7 +171,7 @@ public final class SpriteDefsLoader {
     }
 
     private static InputStream resource(String path) {
-        InputStream in = SpriteDefsLoader.class.getResourceAsStream(path);
+        InputStream in = GameFiles.open(path);
         if (in != null) return in;
         try {
             return new java.io.FileInputStream(path);
