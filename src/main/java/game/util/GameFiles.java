@@ -32,7 +32,7 @@ public final class GameFiles {
     }
 
     public static boolean exists(String path) {
-        return inDataFolder(path) != null || GameFiles.class.getResourceAsStream(path) != null;
+        return inDataFolder(path) != null || GameFiles.class.getResource(path) != null;
     }
 
     private static Path inDataFolder(String path) {
