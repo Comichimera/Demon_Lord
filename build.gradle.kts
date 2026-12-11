@@ -1,6 +1,9 @@
 plugins {
     application
+
 }
+
+group = "com.tag"
 
 val lwjglVersion = "3.4.3"
 val lwjglModules = listOf("lwjgl", "lwjgl-glfw", "lwjgl-opengl", "lwjgl-openal", "lwjgl-stb")
